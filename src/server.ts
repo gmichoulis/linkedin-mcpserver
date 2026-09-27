@@ -7,7 +7,7 @@ import { LoggerService } from './services/logger.service.js'
 import { TokenService } from './services/token.service.js'
 
 import type { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
-import { McpResourceResponse } from 'types/mcp.js'
+import { McpResourceResponse } from './types/mcp.js'
 
 /**
  * LinkedInMcpServer - Main server class for LinkedIn MCP integration
@@ -40,9 +40,12 @@ export class LinkedInMcpServer {
   public async start(transport: StdioServerTransport): Promise<void> {
     this.logger.info('Starting LinkedIn MCP Server')
     try {
-      await this.tokenService.authenticate()
-      this.logger.info('LinkedIn authentication successful')
       await this.server.connect(transport)
+      // Auth after connect so the tools still register in the client when LinkedIn rejects the credentials.
+      await this.tokenService.authenticate().then(
+        () => this.logger.info('LinkedIn authentication successful'),
+        (err) => this.logger.error('LinkedIn authentication failed; tools will error until credentials are fixed.', err)
+      )
       this.logger.info('LinkedIn MCP Server started successfully')
     } catch (error) {
       this.logger.error('Failed to start LinkedIn MCP Server', error)

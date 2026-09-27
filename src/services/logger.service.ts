@@ -1,6 +1,6 @@
 import { pino } from 'pino'
 import { injectable, singleton } from 'tsyringe'
-import { ILogger } from 'types/logger.js'
+import { ILogger } from '../types/logger.js'
 
 /**
  * LoggerService - Centralized logging service using Pino
@@ -29,6 +29,7 @@ export class LoggerService implements ILogger {
       transport: {
         target: 'pino-pretty',
         options: {
+          destination: 2,
           colorize: true,
           translateTime: 'SYS:standard',
           ignore: 'pid,hostname'

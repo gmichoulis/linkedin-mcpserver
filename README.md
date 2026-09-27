@@ -60,7 +60,7 @@ To use with Claude Desktop or other MCP-compatible AI assistants:
 {
   "mcpServers": {
     "linkedin-mcp-server": {
-      "command": "/path/to/linkedin-mcp-server/build/index.js"
+      "command": "/path/to/linkedin-mcp-server/build/main.js"
     }
   }
 }
